@@ -55,6 +55,13 @@ fn main() {
                     let part2 = day::day_1::solve_part2(open_input_file(*day).unwrap()).unwrap();
                     info!("Part 2: {part2}");
                 }
+                2 => {
+                    let part1 = day::day_2::solve_part1(open_input_file(*day).unwrap()).unwrap();
+                    info!("Part 1: {part1}");
+
+                    let part2 = day::day_2::solve_part2(open_input_file(*day).unwrap()).unwrap();
+                    info!("Part 2: {part2}");
+                }
                 _ => {
                     error!("Day {day} not configured");
                 }
