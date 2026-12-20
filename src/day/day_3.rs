@@ -18,10 +18,6 @@ impl Grid {
         }
     }
 
-    fn index_to_pos(&self, index: usize) -> (isize, isize) {
-        ((index / self.width) as isize, (index % self.width) as isize)
-    }
-
     fn parse_grid(lines: impl Iterator<Item = String>) -> anyhow::Result<Grid> {
         let mut width = None;
         let mut height = 0;
@@ -120,7 +116,7 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
     for y in 0..grid.height as isize {
         for x in 0..grid.width as isize {
             for y2 in y..grid.height as isize {
-                for x2 in x+1..grid.width as isize {
+                for x2 in x + 1..grid.width as isize {
                     let dy = y2 - y;
                     let dx = x2 - x;
 
@@ -128,12 +124,14 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
                     let bl_y = y + dx;
 
                     total += if [
-                        (y, x), (y + dy, x + dx),
-                        (bl_y, bl_x), (bl_y + dy, bl_x + dx)
+                        (y, x),
+                        (y + dy, x + dx),
+                        (bl_y, bl_x),
+                        (bl_y + dy, bl_x + dx),
                     ]
-                        .into_iter()
-                        .map(|pos| grid.pos_to_index(pos))
-                        .all(|pos| pos.is_some_and(|pos| grid.trees[pos]))
+                    .into_iter()
+                    .map(|pos| grid.pos_to_index(pos))
+                    .all(|pos| pos.is_some_and(|pos| grid.trees[pos]))
                     {
                         1
                     } else {

@@ -1,4 +1,4 @@
-use anyhow::{Context, anyhow, bail};
+use anyhow::{Context, bail};
 use log::debug;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
@@ -59,7 +59,7 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
     for line in lines.into_iter() {
         let code = line.chars().collect::<Vec<_>>();
 
-        let mut instruction_count = find_shortest_rep(code);
+        let instruction_count = find_shortest_rep(code);
 
         debug!("Line {line}");
         debug!("\tRequired: {instruction_count}");

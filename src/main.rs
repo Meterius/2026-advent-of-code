@@ -2,7 +2,7 @@ mod day;
 
 use clap::{Args, Parser, Subcommand};
 use env_logger::Env;
-use log::{error, info};
+use log::info;
 use std::fs::File;
 use std::path::PathBuf;
 

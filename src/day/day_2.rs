@@ -1,10 +1,6 @@
-use anyhow::anyhow;
-use priority_queue::PriorityQueue;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::ops::Index;
-use std::str::FromStr;
 
 pub const ORDER_LEN: usize = 6;
 pub const ORDER: [char; ORDER_LEN] = ['r', 'o', 'y', 'g', 'b', 'v'];
@@ -58,8 +54,7 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
         if let Some(&next_pos) = ORDER[0..=index]
             .iter()
             .rev()
-            .filter(|cand| color_count.get(cand).is_some_and(|x| *x > 0))
-            .next()
+            .find(|cand| color_count.get(cand).is_some_and(|x| *x > 0))
         {
             let next_index = ORDER
                 .iter()
@@ -71,8 +66,7 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
         } else if let Some(&next_pos) = ORDER[index + 1..ORDER_LEN]
             .iter()
             .rev()
-            .filter(|cand| color_count.get(cand).is_some_and(|x| *x > 0))
-            .next()
+            .find(|cand| color_count.get(cand).is_some_and(|x| *x > 0))
         {
             let next_index = ORDER
                 .iter()
