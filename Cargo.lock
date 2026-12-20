@@ -214,6 +214,7 @@ dependencies = [
  "env_logger",
  "log",
  "priority-queue",
+ "regex",
 ]
 
 [[package]]
