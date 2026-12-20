@@ -1,9 +1,9 @@
 mod day;
 
-use std::fs::File;
 use clap::{Args, Parser, Subcommand};
 use env_logger::Env;
 use log::{error, info};
+use std::fs::File;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -22,6 +22,8 @@ enum Commands {
 #[derive(Args)]
 struct DayArgs {
     day: usize,
+    #[arg(long)]
+    example: bool,
 }
 
 pub fn input_file_name(day: usize, name: impl Into<String>) -> PathBuf {
@@ -33,10 +35,36 @@ pub fn input_file_name(day: usize, name: impl Into<String>) -> PathBuf {
     ])
 }
 
-pub fn open_input_file(day: usize) -> anyhow::Result<File> {
-    let file_name = input_file_name(day, "input.txt");
+pub fn open_input_file(day: usize, use_example: bool) -> anyhow::Result<File> {
+    let file_name = input_file_name(
+        day,
+        if use_example {
+            "example.txt"
+        } else {
+            "input.txt"
+        },
+    );
     Ok(File::open(file_name)?)
 }
+
+trait DaySolver {
+    fn solve_part1(&self, fs: File) -> anyhow::Result<isize>;
+    fn solve_part2(&self, fs: File) -> anyhow::Result<isize>;
+}
+
+macro_rules! day_solver {
+    ($name: ident, $module_name: ident) => {
+        struct $name {}
+        impl DaySolver for $name {
+            fn solve_part1(&self, fs: File) -> anyhow::Result<isize> { day::$module_name::solve_part1(fs) }
+            fn solve_part2(&self, fs: File) -> anyhow::Result<isize> { day::$module_name::solve_part2(fs) }
+        }
+    };
+}
+
+day_solver!(Day1Solver, day_1);
+day_solver!(Day2Solver, day_2);
+day_solver!(Day3Solver, day_3);
 
 fn main() {
     env_logger::Builder::from_env(Env::default().default_filter_or("info")).init();
@@ -44,28 +72,21 @@ fn main() {
     let cli = Cli::parse();
 
     match &cli.command {
-        Commands::Day(DayArgs { day }) => {
+        Commands::Day(DayArgs { day, example }) => {
             info!("Running day {day}");
 
-            match day {
-                1 => {
-                    let part1 = day::day_1::solve_part1(open_input_file(*day).unwrap()).unwrap();
-                    info!("Part 1: {part1}");
+            let day_solver: Box<dyn DaySolver> = match day {
+                1 => Box::new(Day1Solver {}),
+                2 => Box::new(Day2Solver {}),
+                3 => Box::new(Day3Solver {}),
+                _ => panic!("Day {day} not configured"),
+            };
 
-                    let part2 = day::day_1::solve_part2(open_input_file(*day).unwrap()).unwrap();
-                    info!("Part 2: {part2}");
-                }
-                2 => {
-                    let part1 = day::day_2::solve_part1(open_input_file(*day).unwrap()).unwrap();
-                    info!("Part 1: {part1}");
+            let part1 = day_solver.solve_part1(open_input_file(*day, *example).unwrap()).unwrap();
+            info!("Part 1: {part1}");
 
-                    let part2 = day::day_2::solve_part2(open_input_file(*day).unwrap()).unwrap();
-                    info!("Part 2: {part2}");
-                }
-                _ => {
-                    error!("Day {day} not configured");
-                }
-            }
+            let part2 = day_solver.solve_part2(open_input_file(*day, *example).unwrap()).unwrap();
+            info!("Part 2: {part2}");
         }
     }
 }

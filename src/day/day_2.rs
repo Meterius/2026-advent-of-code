@@ -9,7 +9,7 @@ use std::str::FromStr;
 pub const ORDER_LEN: usize = 6;
 pub const ORDER: [char; ORDER_LEN] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-pub fn solve_part1(input_file: File) -> anyhow::Result<usize> {
+pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
     let reader = BufReader::new(input_file);
 
     let program = reader.lines().next().expect("missing line")?;
@@ -24,9 +24,9 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<usize> {
             .expect("invalid input");
 
         dist += if next_index > index {
-            next_index - index
+            (next_index - index) as isize
         } else {
-            (ORDER_LEN - index) + next_index
+            ((ORDER_LEN - index) + next_index) as isize
         };
 
         index = next_index;
@@ -35,7 +35,7 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<usize> {
     Ok(dist)
 }
 
-pub fn solve_part2(input_file: File) -> anyhow::Result<usize> {
+pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
     let reader = BufReader::new(input_file);
 
     let program = reader.lines().next().expect("missing line")?;
@@ -65,7 +65,7 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<usize> {
                 .iter()
                 .position(|&c| c == next_pos)
                 .expect("invalid input");
-            dist += (ORDER_LEN - index) + next_index;
+            dist += ((ORDER_LEN - index) + next_index) as isize;
             index = next_index;
             color_count.entry(next_pos).and_modify(|c| *c -= 1);
         } else if let Some(&next_pos) = ORDER[index + 1..ORDER_LEN]
@@ -78,7 +78,7 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<usize> {
                 .iter()
                 .position(|&c| c == next_pos)
                 .expect("invalid input");
-            dist += next_index - index;
+            dist += (next_index - index) as isize;
             index = next_index;
             color_count.entry(next_pos).and_modify(|c| *c -= 1);
         }
