@@ -5,7 +5,7 @@ use std::io::{BufRead, BufReader};
 pub const ORDER_LEN: usize = 6;
 pub const ORDER: [char; ORDER_LEN] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part1(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
 
     let program = reader.lines().next().expect("missing line")?;
@@ -28,10 +28,10 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
         index = next_index;
     }
 
-    Ok(dist)
+    Ok(dist.to_string())
 }
 
-pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part2(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
 
     let program = reader.lines().next().expect("missing line")?;
@@ -78,5 +78,5 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
         }
     }
 
-    Ok(dist)
+    Ok(dist.to_string())
 }

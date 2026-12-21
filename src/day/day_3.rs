@@ -50,7 +50,7 @@ impl Grid {
     }
 }
 
-pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part1(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
 
     let lines: Vec<String> = reader
@@ -88,10 +88,10 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
         }
     }
 
-    Ok(total)
+    Ok(total.to_string())
 }
 
-pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part2(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
 
     let lines: Vec<String> = reader
@@ -142,5 +142,5 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
         }
     }
 
-    Ok(total)
+    Ok(total.to_string())
 }

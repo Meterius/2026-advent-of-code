@@ -48,18 +48,18 @@ pub fn open_input_file(day: usize, use_example: bool) -> anyhow::Result<File> {
 }
 
 trait DaySolver {
-    fn solve_part1(&self, fs: File) -> anyhow::Result<isize>;
-    fn solve_part2(&self, fs: File) -> anyhow::Result<isize>;
+    fn solve_part1(&self, fs: File) -> anyhow::Result<String>;
+    fn solve_part2(&self, fs: File) -> anyhow::Result<String>;
 }
 
 macro_rules! day_solver {
     ($name: ident, $module_name: ident) => {
         struct $name {}
         impl DaySolver for $name {
-            fn solve_part1(&self, fs: File) -> anyhow::Result<isize> {
+            fn solve_part1(&self, fs: File) -> anyhow::Result<String> {
                 day::$module_name::solve_part1(fs)
             }
-            fn solve_part2(&self, fs: File) -> anyhow::Result<isize> {
+            fn solve_part2(&self, fs: File) -> anyhow::Result<String> {
                 day::$module_name::solve_part2(fs)
             }
         }
@@ -71,6 +71,7 @@ day_solver!(Day2Solver, day_2);
 day_solver!(Day3Solver, day_3);
 day_solver!(Day4Solver, day_4);
 day_solver!(Day5Solver, day_5);
+day_solver!(Day6Solver, day_6);
 
 fn main() {
     env_logger::Builder::from_env(Env::default().default_filter_or("info")).init();
@@ -87,6 +88,7 @@ fn main() {
                 3 => Box::new(Day3Solver {}),
                 4 => Box::new(Day4Solver {}),
                 5 => Box::new(Day5Solver {}),
+                6 => Box::new(Day6Solver {}),
                 _ => panic!("Day {day} not configured"),
             };
 

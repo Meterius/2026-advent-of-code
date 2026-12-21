@@ -46,7 +46,7 @@ fn find_shortest_rep(code: Vec<char>) -> usize {
     instruction_count
 }
 
-pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part1(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
 
     let lines: Vec<String> = reader
@@ -66,10 +66,10 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
         total += instruction_count as isize;
     }
 
-    Ok(total)
+    Ok(total.to_string())
 }
 
-pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part2(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
 
     let lines: Vec<String> = reader
@@ -89,5 +89,5 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
         }
     }
 
-    Ok(find_shortest_rep(code) as isize)
+    Ok(find_shortest_rep(code).to_string())
 }

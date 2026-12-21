@@ -4,7 +4,7 @@ use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::str::FromStr;
 
-pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part1(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
     let ids: Vec<u64> = reader
         .lines()
@@ -23,10 +23,10 @@ pub fn solve_part1(input_file: File) -> anyhow::Result<isize> {
         res *= queue.pop().ok_or_else(|| anyhow!("Not enough ids"))?.0 as isize;
     }
 
-    Ok(res)
+    Ok(res.to_string())
 }
 
-pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
+pub fn solve_part2(input_file: File) -> anyhow::Result<String> {
     let reader = BufReader::new(input_file);
     let ids: Vec<u64> = reader
         .lines()
@@ -45,5 +45,5 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<isize> {
         res *= queue.pop().ok_or_else(|| anyhow!("Not enough ids"))?.0 as isize;
     }
 
-    Ok(res)
+    Ok(res.to_string())
 }
