@@ -116,7 +116,8 @@ pub fn solve_part2(input_file: File) -> anyhow::Result<String> {
     let mut curr = *nodes
         .get(&top_left_corner)
         .and_then(|n| {
-            n.iter().find(|b| nodes.get(b).is_some_and(|nb| nb.len() <= 3))
+            n.iter()
+                .find(|b| nodes.get(b).is_some_and(|nb| nb.len() <= 3))
         })
         .context("err")?;
 

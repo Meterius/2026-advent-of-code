@@ -72,6 +72,7 @@ day_solver!(Day3Solver, day_3);
 day_solver!(Day4Solver, day_4);
 day_solver!(Day5Solver, day_5);
 day_solver!(Day6Solver, day_6);
+day_solver!(Day7Solver, day_7);
 
 fn main() {
     env_logger::Builder::from_env(Env::default().default_filter_or("info")).init();
@@ -89,6 +90,7 @@ fn main() {
                 4 => Box::new(Day4Solver {}),
                 5 => Box::new(Day5Solver {}),
                 6 => Box::new(Day6Solver {}),
+                7 => Box::new(Day7Solver {}),
                 _ => panic!("Day {day} not configured"),
             };
 
